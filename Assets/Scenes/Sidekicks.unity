@@ -23916,19 +23916,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 5539793487062591190}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 851412123}
-        m_TargetAssemblyTypeName: GameEntryPoint, Assembly-CSharp
-        m_MethodName: HideFoxy
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
 --- !u!114 &8678036156528751128
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -23977,6 +23965,18 @@ MonoBehaviour:
         m_TargetAssemblyTypeName: SideKicks.Scripts.Customization.RoomManager, Assembly-CSharp
         m_MethodName: InitializeUI
         m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 851412123}
+        m_TargetAssemblyTypeName: GameEntryPoint, Assembly-CSharp
+        m_MethodName: HideFoxy
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
