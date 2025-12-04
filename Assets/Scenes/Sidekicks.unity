@@ -2800,67 +2800,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &352926162
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 352926165}
-  - component: {fileID: 352926164}
-  - component: {fileID: 352926163}
-  m_Layer: 0
-  m_Name: Service
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &352926163
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 352926162}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4d5885890fcc59341bbf47271caf016c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  status: {fileID: 0}
-  anim: {fileID: 0}
-  inactivityDuration: 3
---- !u!114 &352926164
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 352926162}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9a5a2769dee801d43b39eee55487d99b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  config: {fileID: 11400000, guid: 591a4a04c05585f4388098b3b0907d0c, type: 2}
---- !u!4 &352926165
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 352926162}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.83564025, y: -0.60247093, z: -0.29432794}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &353204505
 GameObject:
   m_ObjectHideFlags: 0
@@ -5516,7 +5455,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 1977385817}
         m_TargetAssemblyTypeName: UIManager, Assembly-CSharp
         m_MethodName: OnExitPressed
         m_Mode: 1
@@ -5670,7 +5609,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 851412122}
         m_TargetAssemblyTypeName: PetActionService, Assembly-CSharp
         m_MethodName: Clean
         m_Mode: 1
@@ -7253,10 +7192,10 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 2041048727}
-        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: SetActive
-        m_Mode: 6
+      - m_Target: {fileID: 851412122}
+        m_TargetAssemblyTypeName: PetActionService, Assembly-CSharp
+        m_MethodName: Play
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -9042,6 +8981,91 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 838365470}
   m_CullTransparentMesh: 1
+--- !u!1 &851412120
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 851412124}
+  - component: {fileID: 851412121}
+  - component: {fileID: 851412122}
+  - component: {fileID: 851412123}
+  m_Layer: 0
+  m_Name: Foxy
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &851412121
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 851412120}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a5a2769dee801d43b39eee55487d99b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  config: {fileID: 11400000, guid: 591a4a04c05585f4388098b3b0907d0c, type: 2}
+--- !u!114 &851412122
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 851412120}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4d5885890fcc59341bbf47271caf016c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  status: {fileID: 851412121}
+  anim: {fileID: 0}
+  inactivityDuration: 3
+--- !u!114 &851412123
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 851412120}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1bd105bf56cd19f41b4f2969064d9761, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  status: {fileID: 851412121}
+  actions: {fileID: 851412122}
+  characterPrefab: {fileID: 2951076408761161381, guid: 56fbac1c073f89d43be4943f81193825,
+    type: 3}
+  mainCam: {fileID: 1078635839}
+  spawnPoints:
+  - {fileID: 1422513810}
+  cameraPoints:
+  - {fileID: 1947381518}
+  autoStartOnAwake: 0
+  spawnedCharacter: {fileID: 0}
+--- !u!4 &851412124
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 851412120}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 3.5, y: -3.41, z: -0.29822922}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &858784460
 GameObject:
   m_ObjectHideFlags: 0
@@ -11268,7 +11292,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 851412122}
         m_TargetAssemblyTypeName: PetActionService, Assembly-CSharp
         m_MethodName: Feed
         m_Mode: 1
@@ -11889,7 +11913,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 1977385817}
         m_TargetAssemblyTypeName: UIManager, Assembly-CSharp
         m_MethodName: OnPlayPressed
         m_Mode: 1
@@ -11901,9 +11925,9 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 851412123}
         m_TargetAssemblyTypeName: GameEntryPoint, Assembly-CSharp
-        m_MethodName: 
+        m_MethodName: PlayGame
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -12037,8 +12061,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1078635837}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.07211248, y: -0.3408592, z: 0.026230494, w: -0.9369775}
-  m_LocalPosition: {x: 1136.227, y: 1.6683247, z: -641.8128}
+  m_LocalRotation: {x: -0.07211248, y: -0.34085917, z: 0.026230494, w: -0.9369775}
+  m_LocalPosition: {x: 1136.227, y: 1.6583248, z: -641.8128}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -12456,8 +12480,9 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1121895046}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: -0.9909832, z: 0, w: 0.13398618}
-  m_LocalPosition: {x: 1138.713, y: 0.16999996, z: -639.475}
+  m_LocalRotation: {x: -0.0000000027939677, y: -0.99098325, z: -0.000000014901161,
+    w: 0.1339862}
+  m_LocalPosition: {x: 1138.713, y: 0.16, z: -639.475}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -13385,7 +13410,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 851412122}
         m_TargetAssemblyTypeName: PetActionService, Assembly-CSharp
         m_MethodName: Sleep
         m_Mode: 1
@@ -13656,6 +13681,18 @@ MonoBehaviour:
         m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
         m_MethodName: SetActive
         m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 851412123}
+        m_TargetAssemblyTypeName: GameEntryPoint, Assembly-CSharp
+        m_MethodName: ShowFoxy
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -15228,6 +15265,37 @@ RectTransform:
   m_AnchoredPosition: {x: 0.000061035156, y: -88}
   m_SizeDelta: {x: 300, y: 60}
   m_Pivot: {x: 0.5, y: 0}
+--- !u!1 &1422513809
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1422513810}
+  m_Layer: 0
+  m_Name: SpawnFoxy1
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1422513810
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1422513809}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.99998695, z: -0, w: -0.0051138615}
+  m_LocalPosition: {x: 1137.994, y: 0.362, z: -640.212}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1439204086
 GameObject:
   m_ObjectHideFlags: 0
@@ -20015,6 +20083,37 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1933500525}
   m_CullTransparentMesh: 1
+--- !u!1 &1947381517
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1947381518}
+  m_Layer: 0
+  m_Name: SpawnCamera1
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1947381518
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1947381517}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.11467574, y: 0.29278034, z: -0.03540677, w: 0.94861764}
+  m_LocalPosition: {x: 1136.8855, y: 1.9555442, z: -642.09875}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1954537188
 GameObject:
   m_ObjectHideFlags: 0
@@ -20411,7 +20510,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3c0bf386b55e01b41a1cea26854ff791, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  status: {fileID: 352926164}
+  status: {fileID: 851412121}
   hungerBar: {fileID: 1636677788}
   energyBar: {fileID: 327180145}
   happinessBar: {fileID: 1363277461}
@@ -23818,13 +23917,13 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: 
-        m_MethodName: 
+      - m_Target: {fileID: 851412123}
+        m_TargetAssemblyTypeName: GameEntryPoint, Assembly-CSharp
+        m_MethodName: HideFoxy
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: 
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
@@ -23944,8 +24043,9 @@ CanvasRenderer:
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
-  - {fileID: 1078635840}
+  - {fileID: 1121895047}
   - {fileID: 1784877743}
+  - {fileID: 1078635840}
   - {fileID: 1977385813}
   - {fileID: 251253033}
   - {fileID: 351868134}
@@ -23953,7 +24053,8 @@ SceneRoots:
   - {fileID: 1298306317}
   - {fileID: 445152893}
   - {fileID: 227927442}
-  - {fileID: 352926165}
-  - {fileID: 1121895047}
+  - {fileID: 851412124}
   - {fileID: 912283117}
+  - {fileID: 1422513810}
+  - {fileID: 1947381518}
   - {fileID: 668093765}

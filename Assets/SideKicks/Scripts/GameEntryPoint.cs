@@ -1,5 +1,4 @@
-/*
-using UnityEngine;
+/*using UnityEngine;
 
 public class GameEntryPoint : MonoBehaviour
 {
@@ -33,28 +32,6 @@ public class GameEntryPoint : MonoBehaviour
     }
 }
 */
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 using UnityEngine;
 
 
@@ -106,7 +83,7 @@ public class GameEntryPoint : MonoBehaviour
     {
         Debug.Log("[GameBootstrap] Ready");
         if (autoStartOnAwake)
-            StartGame();
+            PlayGame();
     }
 
     /// <summary>
@@ -178,9 +155,86 @@ public class GameEntryPoint : MonoBehaviour
         }
     }
 
-    /// <summary>
-    /// Optional helper to spawn using explicit index (0..2) instead of reading PlayerPrefs.
-    /// </summary>
+    public void PlayGame()
+    {
+        if (characterPrefab == null)
+        {
+            Debug.LogError("[GameBootstrap] characterPrefab is not assigned! Aborting StartGame.");
+            return;
+        }
+
+        if (spawnedCharacter)
+        {
+            Destroy(spawnedCharacter);
+        }
+        
+        // int selectedRoom = PlayerPrefs.GetInt(PREF_KEY, 1);
+        // selectedRoom = Mathf.Clamp(selectedRoom, 0, 2);
+
+        // Validate arrays
+        // if (spawnPoints == null || spawnPoints.Length <= selectedRoom || spawnPoints[selectedRoom] == null)
+        // {
+        //     Debug.LogError($"[GameBootstrap] spawnPoints[{selectedRoom}] not assigned. Cannot spawn character.");
+        //     return;
+        // }
+
+        // if (cameraPoints == null || cameraPoints.Length <= selectedRoom || cameraPoints[selectedRoom] == null)
+        // {
+        //     Debug.LogError($"[GameBootstrap] cameraPoints[{selectedRoom}] not assigned. Cannot set camera.");
+        //     return;
+        // }
+
+        // Spawn character
+        Transform spawn = spawnPoints[0];
+        spawnedCharacter = Instantiate(characterPrefab, spawn.position, spawn.rotation);
+        Debug.Log($"[GameBootstrap] Spawned {characterPrefab.name} in room {0} at {spawn.position}");
+
+        // Try to assign FoxyAnimator to actions.anim (if component exists)
+        var foxyAnim = spawnedCharacter.GetComponent<FoxyAnimator>();
+        if (foxyAnim != null)
+        {
+            // attempt assignment - make sure types match in your project (FoxyAnimator vs FoxyAnimatorScript)
+            actions.anim = foxyAnim;
+            Debug.Log("[GameBootstrap] Assigned FoxyAnimator to PetActionService.anim");
+        }
+        else
+        {
+            Debug.LogWarning("[GameBootstrap] Spawned prefab has no FoxyAnimator component. PetActionService.anim not assigned.");
+        }
+
+        // Set camera transform to selected camera point
+       
+        if (mainCam != null)
+        {
+            Transform camPoint = cameraPoints[0];
+            
+            // exact world match
+            mainCam.transform.SetPositionAndRotation(camPoint.position, camPoint.rotation);
+           // mainCam.transform.position = camPoint.position;
+            //mainCam.transform.eulerAngles = new Vector3(camPoint.rotation.x,camPoint.rotation.y,camPoint.rotation.z);
+            Debug.Log($"[GameBootstrap] Set Main Camera to room {0} transform");
+        }
+        else
+        {
+            Debug.LogWarning("[GameBootstrap] No Main Camera found in scene (Camera.main is null).");
+        }
+    }
+
+    public void HideFoxy()
+    {
+        if (spawnedCharacter)
+        {
+            spawnedCharacter.SetActive(false);
+        }
+    }
+
+    public void ShowFoxy()
+    {
+        if (spawnedCharacter)
+        {
+            spawnedCharacter.SetActive(true);
+        }
+    }
 
 }
 
