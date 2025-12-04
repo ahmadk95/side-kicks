@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+          xmlns:tools="http://schemas.android.com/tools"
+          package="com.foxymvp">
+
+    <!-- Required permissions -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/app_icon"
+        android:label="@string/app_name"
+        android:usesCleartextTraffic="true"
+        tools:replace="android:label">
+
+        <!-- UnityPlayerActivity: singleTask & exported to ensure deep links route to the running activity -->
+        <activity
+            android:name="com.unity3d.player.UnityPlayerActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:theme="@style/UnityThemeSelector"
+            android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale|layoutDirection|density"
+            android:hardwareAccelerated="true">
+
+            <!-- Launcher -->
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+
+            <!-- Single canonical scheme only (no host) -->
+            <!-- This matches URIs like: com.foxymvp://walletconnect?uri=...  OR  com.foxymvp://anything -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:scheme="com.foxymvp"/>
+            </intent-filter>
+
+            <meta-data android:name="unityplayer.UnityActivity" android:value="true"/>
+        </activity>
+
+    </application>
+
+    <!-- Android 11+ package visibility so you can detect installed wallets -->
+    <queries>
+        <package android:name="io.metamask"/>
+        <package android:name="io.walletconnect.wallet"/>
+        <package android:name="com.wallet.crypto.trustapp"/>
+        <package android:name="com.trustwallet"/>
+        <package android:name="com.coinbase.android"/>
+        <package android:name="app.phantom"/>
+        <!-- Add or remove packages you need to detect -->
+        <intent>
+            <action android:name="android.intent.action.VIEW"/>
+            <category android:name="android.intent.category.BROWSABLE"/>
+            <data android:scheme="wc"/>
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW"/>
+            <category android:name="android.intent.category.BROWSABLE"/>
+            <data android:scheme="ethereum"/>
+        </intent>
+    </queries>
+
+</manifest>
