@@ -1,4 +1,3 @@
-using System;
 using SideKicks.Scripts.Customization.Models;
 using TMPro;
 using UnityEngine.UI;
@@ -23,8 +22,6 @@ namespace SideKicks.Scripts.Customization.UI
 
         private void Start()
         {
-            // AddMoreButton.gameObject.SetActive(_data.roomName.Equals("null"));
-            
             AddListeners();
         }
 

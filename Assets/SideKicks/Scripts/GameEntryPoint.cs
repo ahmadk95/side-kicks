@@ -1,40 +1,4 @@
-/*using UnityEngine;
-
-public class GameEntryPoint : MonoBehaviour
-{
-    [SerializeField] private PetStatusService status;
-    [SerializeField] public PetActionService actions;
-
-    [Tooltip("Prefab to spawn")]
-    public GameObject characterPrefab;
-
-    [Tooltip("World position to spawn at")]
-    public Vector3 spawnPosition = new Vector3(1137.5f,0.772f,-639.629f);
-
-    [Tooltip("Euler rotation (degrees) to spawn with")]
-    public Vector3 spawnEulerRotation = Vector3.zero;
-
-    void Start()
-    {
-        Debug.Log("[GameBootstrap] Virtual Pet started");
-
-
-        if (characterPrefab == null)
-        {
-            Debug.LogError("[SimpleSpawner] characterPrefab is not assigned!");
-            return;
-        }
-
-        Quaternion rot = Quaternion.Euler(spawnEulerRotation);
-        actions.anim= Instantiate(characterPrefab, spawnPosition, rot).GetComponent<FoxyAnimator>();
-
-        Debug.Log($"[SimpleSpawner] Spawned {characterPrefab.name} at {spawnPosition} with rotation {spawnEulerRotation}");
-    }
-}
-*/
 using UnityEngine;
-
-
 
 public class GameEntryPoint : MonoBehaviour
 {
