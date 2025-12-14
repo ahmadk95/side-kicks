@@ -1,13 +1,13 @@
-using System;
-using System.Collections.Generic;
 using Microsoft.IdentityModel.Tokens;
 using SideKicks.Scripts.Customization.Models;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace SideKicks.Scripts.Customization
 {
     public class RoomManager : MonoBehaviour
     {
+        #region Singleton
         public static RoomManager Instance { get; private set; }
 
         private void Awake()
@@ -21,47 +21,70 @@ namespace SideKicks.Scripts.Customization
             Instance = this;
             DontDestroyOnLoad(gameObject);
         }
+        #endregion
 
-        public GameObject RoomParent;
-        #region Room Properties
+        #region Room Transforms
 
-        public string name;
-        public GameObject door;
-        public GameObject wallFront;
-        public GameObject wallBack;
-        public GameObject wallLeft;
-        public GameObject wallRight;
-        public GameObject floor;
-        public GameObject ceiling;
-        public GameObject bed;
-        public GameObject table;
-        public GameObject cupboard;
-        public GameObject chair;
-        public GameObject sideTable;
-        public GameObject carpet;
-        public GameObject television;
-        public GameObject tvTable;
-        public GameObject window;
-        public GameObject curtains;
-        public GameObject probe;
-        public List<GameObject> lamps = new();
-        public List<GameObject> posters = new();
+        public string Name;
+        public Transform Bed;
+        public Transform Carpet;
+        public Transform Ceiling;
+        public Transform Chair;
+        public Transform Cupboard;
+        public Transform Curtains;
+        public Transform Door;
+        public Transform Floor;
+        public Transform Lamp;
+        public Transform Poster1;
+        public Transform Poster2;
+        public Transform Probe;
+        public Transform Table;
+        public Transform TableRight;
+        public Transform TableLeft;
+        public Transform Television;
+        public Transform WallFront;
+        public Transform WallBack;
+        public Transform WallLeft;
+        public Transform WallRight;
+        public Transform Window;
 
         #endregion
 
+        public readonly FurnitureType[] FurnitureTypes = new[]
+        {
+            FurnitureType.Bed,
+            FurnitureType.Carpet,
+            FurnitureType.Ceiling,
+            FurnitureType.Chair,
+            FurnitureType.Cupboard,
+            FurnitureType.Curtains,
+            FurnitureType.Door,
+            FurnitureType.Floor,
+            FurnitureType.Lamp,
+            FurnitureType.TableRight,
+            FurnitureType.TableLeft,
+            FurnitureType.Television,
+            FurnitureType.Table,
+            FurnitureType.WallFront,
+            FurnitureType.WallBack,
+            FurnitureType.WallLeft,
+            FurnitureType.WallRight,
+            FurnitureType.Window
+        };
+
+        public GameObject RoomParent;
         public GameObject RoomCustomization;
         public GameObject BGPanel;
 
         public bool IsEditMode { get; set; } = false;
+        public RoomLibrary RoomLibrary { get; private set; }
         public Room CurrentRoom { get; private set; }
+        public CameraScreenshot CaptureRoom;
+        public Dictionary<string, GameObject> RoomObjects = new();
 
-        public GameObject Bed1, Bed2, ItemPanel;
-        
-        
         private void Start()
         {
-            // CurrentRoom = LoadRooms()?.rooms.Find(r => r.isSelected);
-            // InitializeUI();
+            CaptureRoom = GetComponent<CameraScreenshot>();
         }
 
         public RoomLibrary LoadRooms()
@@ -69,6 +92,7 @@ namespace SideKicks.Scripts.Customization
             var jsonRoom = PlayerPrefs.GetString("rooms", null);
             if (jsonRoom.IsNullOrEmpty()) return null;
             var roomLibrary = JsonUtility.FromJson<RoomLibrary>(jsonRoom);
+            CurrentRoom = roomLibrary.rooms.Find(r => r.isSelected);
             return roomLibrary;
         }
 
@@ -78,6 +102,63 @@ namespace SideKicks.Scripts.Customization
             RoomCustomization.SetActive(IsEditMode);
             BGPanel.SetActive(!IsEditMode);
         }
+
+        public Room AddDefaultRoom()
+        {
+            Room room = new Room();
+            room.CreateRoom(
+                "Room1",
+                "Door1",
+                "WallFront1",
+                "WallBack1",
+                "WallLeft1",
+                "WallRight1",
+                "Floor1",
+                "Ceiling1",
+                "Bed1",
+                "TableLeft1",
+                "Cupboard1",
+                "Chair1",
+                "TableRight1",
+                "Carpet1",
+                "Television1",
+                "Table1",
+                "Lamp1",
+                "Window1",
+                "Curtains1",
+                "Poster1",
+                "Poster2"
+            );
+            AssignGameObjects(room);
+            AddRoom(room);
+            return room;
+        }
+
+        public void AddRoom(Room room)
+        {
+            if (RoomLibrary == null)
+            {
+                RoomLibrary = new RoomLibrary();
+                RoomLibrary.rooms = new();
+            }
+            RoomLibrary.rooms.Add(room);
+        }
+
+        public void AssignGameObjects(Room room)
+        {
+            //RoomObjects.Add("");
+        }
+
+        private void SaveRoomThumbnail(string roomName)
+        {
+
+        }
+
+        public void UpdateBed(string bedName)
+        {
+
+        }
+
     }
 
     public enum FurnitureType
@@ -91,10 +172,10 @@ namespace SideKicks.Scripts.Customization
         Door,
         Floor,
         Lamp,
-        SideTable,
-        Table,
+        TableRight,
+        TableLeft,
         Television,
-        TvTable,
+        Table,
         WallFront,
         WallBack,
         WallLeft,

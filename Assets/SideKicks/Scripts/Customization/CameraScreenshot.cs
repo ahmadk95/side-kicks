@@ -1,6 +1,6 @@
-using UnityEngine;
-using System.IO;
 using System.Collections;
+using System.IO;
+using UnityEngine;
 
 public class CameraScreenshot : MonoBehaviour
 {
@@ -8,8 +8,11 @@ public class CameraScreenshot : MonoBehaviour
     public int width = 512;
     public int height = 512;
 
-    public void Capture()
+    private string _roomName = string.Empty;
+
+    public void Capture(string roomNamne)
     {
+        _roomName = roomNamne;
         StartCoroutine(CaptureRoutine());
     }
 
@@ -31,9 +34,18 @@ public class CameraScreenshot : MonoBehaviour
         RenderTexture.active = null;
         Destroy(rt);
 
-        byte[] bytes = image.EncodeToPNG();
+        Sprite sprite = Sprite.Create(
+            image,
+            new Rect(0, 0, image.width, image.height),
+            new Vector2(0.5f, 0.5f),
+            100f
+        );
 
-        string path = "Assets/Resources/Thumbnails/CameraView.png";
+        byte[] bytes = image.EncodeToPNG();
+        string path = Path.Combine(Application.persistentDataPath, GameConstants.ROOM_ICON_PATH + _roomName + ".png");
+
+        Directory.CreateDirectory(Path.GetDirectoryName(path));
+
         File.WriteAllBytes(path, bytes);
 
         Debug.Log("Saved to: " + path);

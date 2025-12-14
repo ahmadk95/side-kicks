@@ -48,19 +48,21 @@ namespace SideKicks.Scripts.Customization.Models
         public string floor;
         public string ceiling;
         public string bed;
-        public string table;
+        public string tableLeft;
         public string cupboard;
         public string chair;
-        public string sideTable;
+        public string tableRight;
         public string carpet;
         public string television;
-        public string tvTable;
-        public string lamps;
+        public string table;
+        public string lamp;
         public string window;
         public string curtains;
+        public string poster1;
+        public string poster2;
         public bool isSelected = false;
 
-        public Room CreateRoom(string roomName,
+        public void CreateRoom(string roomName,
             string door,
             string wallFront,
             string wallBack,
@@ -76,9 +78,11 @@ namespace SideKicks.Scripts.Customization.Models
             string carpet,
             string television,
             string tvTable,
-            string lamps,
+            string lamp,
             string window,
-            string curtains)
+            string curtains,
+            string poster1,
+            string poster2)
         {
             this.roomName = roomName;
             this.door = door;
@@ -89,18 +93,19 @@ namespace SideKicks.Scripts.Customization.Models
             this.floor = floor;
             this.ceiling = ceiling;
             this.bed = bed;
-            this.table = table;
+            this.tableLeft = table;
             this.cupboard = cupboard;
             this.chair = chair;
-            this.sideTable = sideTable;
+            this.tableRight = sideTable;
             this.carpet = carpet;
             this.television = television;
-            this.tvTable = tvTable;
-            this.lamps = lamps;
+            this.table = tvTable;
+            this.lamp = lamp;
             this.window = window;
             this.curtains = curtains;
+            this.poster1 = poster1;
+            this.poster2 = poster2;
 
-            return this;
         }
     }
 

@@ -6,7 +6,7 @@ namespace SideKicks.Scripts.Customization.UI
 {
     public class RoomItem : Icon
     {
-        public TextMeshProUGUI  NameText;
+        public TextMeshProUGUI NameText;
         public Image RoomBg;
         public Button Button;
         public Button AddMoreButton;
@@ -15,8 +15,8 @@ namespace SideKicks.Scripts.Customization.UI
         private RoomSelection _roomSelectionRef;
         public override void Refresh()
         {
-            // AddMoreButton.gameObject.SetActive(_data.roomName.Equals("null"));
-            
+            AddMoreButton.gameObject.SetActive(_data.roomName.Equals("null"));
+
             AddListeners();
         }
 
@@ -30,10 +30,10 @@ namespace SideKicks.Scripts.Customization.UI
             Button.onClick.AddListener(OnClick);
             AddMoreButton.onClick.AddListener(OnAddMoreButton);
         }
-        
+
         private void OnClick()
         {
-            
+
         }
 
         private void OnAddMoreButton()

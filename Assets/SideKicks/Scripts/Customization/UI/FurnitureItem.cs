@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -37,9 +36,6 @@ namespace SideKicks.Scripts.Customization.UI
             if (_isSelected) return;
             
             ShowSelectedVFX();
-            RoomManager.Instance.Bed1.SetActive(false);
-            RoomManager.Instance.Bed2.SetActive(true);
-            RoomManager.Instance.ItemPanel.SetActive(false);
         }
 
         private void ShowSelectedVFX()

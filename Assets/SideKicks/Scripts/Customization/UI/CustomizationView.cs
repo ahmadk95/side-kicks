@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace SideKicks.Scripts.Customization.UI
 {
@@ -6,9 +7,18 @@ namespace SideKicks.Scripts.Customization.UI
     {
         private Customization _controller;
 
-        private void Start()
+        public Button EditBtn, SaveBtn, ExitBtn;
+        public GameObject TypesViewPanel, SelectedItemPanel;
+        public List FurnitureTypes;
+
+
+
+        private void OnEnable()
         {
-            _controller = new Customization(this);
+            if (_controller == null)
+            {
+                _controller = new Customization(this);
+            }
         }
     }
 }

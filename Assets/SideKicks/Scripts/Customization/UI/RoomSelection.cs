@@ -1,7 +1,8 @@
+using SideKicks.Scripts.Customization.Models;
 using System.Collections;
 using System.Collections.Generic;
-using SideKicks.Scripts.Customization.Models;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace SideKicks.Scripts.Customization.UI
 {
@@ -9,10 +10,18 @@ namespace SideKicks.Scripts.Customization.UI
     {
         private List<RoomShort> _roomNames = new();
         public List AvailableRooms;
-        
+        public GameObject Panel;
+        public Button SelectButton;
+
         void Start()
         {
-            // LoadRooms();
+            AddListeners();
+            LoadRooms();
+        }
+
+        private void AddListeners()
+        {
+            SelectButton.onClick.AddListener(OnSelectConfirmed);
         }
 
         private void LoadRooms()
@@ -26,9 +35,20 @@ namespace SideKicks.Scripts.Customization.UI
                     _roomNames.Add(new RoomShort(room.roomName));
                 }
             }
-            
+
             _roomNames.Add(new RoomShort("null")); // Adding last with null to show + button
             AvailableRooms.Items = _roomNames as IEnumerable;
+        }
+
+        public void OnSelectConfirmed()
+        {
+            //PlayerPrefs.SetInt(PREF_KEY, currentIndex);
+            //PlayerPrefs.Save();
+
+            if (Panel != null)
+            {
+                Panel.SetActive(false);
+            }
         }
     }
 }

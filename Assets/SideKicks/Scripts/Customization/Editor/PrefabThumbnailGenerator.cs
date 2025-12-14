@@ -6,33 +6,13 @@ using SideKicks.Scripts.Customization;
 
 public class PrefabThumbnailGenerator
 {
-    public static readonly FurnitureType[] FurnitureTypes = new[]
-    {
-        FurnitureType.Bed,
-        FurnitureType.Carpet,
-        FurnitureType.Ceiling,
-        FurnitureType.Chair,
-        FurnitureType.Cupboard,
-        FurnitureType.Curtains,
-        FurnitureType.Door,
-        FurnitureType.Floor,
-        FurnitureType.Lamp,
-        FurnitureType.SideTable,
-        FurnitureType.Table,
-        FurnitureType.Television,
-        FurnitureType.TvTable,
-        FurnitureType.WallFront,
-        FurnitureType.WallBack,
-        FurnitureType.WallLeft,
-        FurnitureType.WallRight,
-        FurnitureType.Window };
     
     private const string outputFolder = "Assets/Resources/Thumbnails/";
 
     [MenuItem("Tools/Generate Furniture Thumbnails")]
     public static void GenerateThumbnails()
     {
-        foreach (FurnitureType type in FurnitureTypes)
+        foreach (FurnitureType type in RoomManager.Instance.FurnitureTypes)
         {
             string outputPath = $"{outputFolder}{type.ToString()}/";
             if (!Directory.Exists(outputPath))
@@ -55,7 +35,7 @@ public class PrefabThumbnailGenerator
                 }
 
                 byte[] bytes = preview.EncodeToPNG();
-                string savePath = outputPath + type + (index++) + ".png";
+                string savePath = outputPath + prefab.name + ".png";
 
                 File.WriteAllBytes(savePath, bytes);
 
