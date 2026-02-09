@@ -1,3 +1,4 @@
+using SideKicks.Scripts.Customization;
 using UnityEngine;
 using UnityEngine.Serialization;
 using UnityEngine.UI;
@@ -8,7 +9,7 @@ public class UIManager : MonoBehaviour
     [SerializeField] private StatusBar hungerBar;
     [SerializeField] private StatusBar energyBar;
     [SerializeField] private StatusBar happinessBar;
-    [SerializeField] private StatusBar cleanlinessBar; 
+    [SerializeField] private StatusBar cleanlinessBar;
 
     public static UIManager Instance { get; private set; }
 
@@ -22,7 +23,7 @@ public class UIManager : MonoBehaviour
         Instance = this;
         DontDestroyOnLoad(gameObject);
     }
-    
+
     private void OnEnable()
     {
         status.OnStatsChanged += UpdateBars;
@@ -34,7 +35,7 @@ public class UIManager : MonoBehaviour
         status.OnStatsChanged -= UpdateBars;
     }
 
-    private void UpdateBars(float hunger, float energy, float happiness,float cleanliness)
+    private void UpdateBars(float hunger, float energy, float happiness, float cleanliness)
     {
         hungerBar.SetValue(hunger, status.GetComponent<PetStatusService>().config.maxStat);
         energyBar.SetValue(energy, status.GetComponent<PetStatusService>().config.maxStat);
@@ -52,14 +53,18 @@ public class UIManager : MonoBehaviour
         public GameObject[] objects;
     }
 
-    [FormerlySerializedAs("gameObjectArrays")] [Header("One or more GameObject arrays (each holds multiple objects)")]
+    [FormerlySerializedAs("gameObjectArrays")]
+    [Header("One or more GameObject arrays (each holds multiple objects)")]
     public GameObjectArray[] gameObjectArraysDisabled;
-    [FormerlySerializedAs("gameObjectArrays")] [Header("One or more GameObject arrays (each holds multiple objects)")]
+    [FormerlySerializedAs("gameObjectArrays")]
+    [Header("One or more GameObject arrays (each holds multiple objects)")]
     public GameObjectArray[] gameObjectArraysEnabled;
     // --- Public API for UI Buttons ---
     // Hook Play button to this
     public void OnPlayPressed()
     {
+        if (RoomManager.Instance.RoomLibrary.rooms.Count <= 0) return;
+
         SetImageAlpha(0f);
         SetAllArraysActive(false);
         SetAllArraysActiveEnabled(true);
@@ -108,8 +113,8 @@ public class UIManager : MonoBehaviour
             }
         }
     }
-    
-    
+
+
     private void SetAllArraysActiveEnabled(bool active)
     {
         if (gameObjectArraysEnabled == null || gameObjectArraysEnabled.Length == 0)

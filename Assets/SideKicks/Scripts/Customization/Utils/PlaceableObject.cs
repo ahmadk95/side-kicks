@@ -14,5 +14,4 @@ public class PlaceableObject : MonoBehaviour
         }
         item.transform.SetParent(PlacementPoint2, false);
     }
-
 }

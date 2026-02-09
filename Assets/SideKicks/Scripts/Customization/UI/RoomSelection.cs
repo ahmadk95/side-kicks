@@ -13,7 +13,7 @@ namespace SideKicks.Scripts.Customization.UI
         public GameObject Panel;
         public Button SelectButton;
 
-        void Start()
+        void OnEnable()
         {
             AddListeners();
             LoadRooms();
@@ -27,16 +27,18 @@ namespace SideKicks.Scripts.Customization.UI
         private void LoadRooms()
         {
             _roomNames.Clear();
-            var roomLibrary = RoomManager.Instance.LoadRooms();
+            var roomLibrary = RoomManager.Instance.RoomLibrary;
             if (roomLibrary != null && roomLibrary.rooms.Count > 0)
             {
                 foreach (var room in roomLibrary.rooms)
                 {
-                    _roomNames.Add(new RoomShort(room.roomName));
+                    _roomNames.Add(new RoomShort(room.roomName, room.isSelected));
                 }
             }
 
-            _roomNames.Add(new RoomShort("null")); // Adding last with null to show + button
+            _roomNames.Add(new RoomShort("null", false)); // Adding last with null to show + button
+
+            AvailableRooms.SetReference(this);
             AvailableRooms.Items = _roomNames as IEnumerable;
         }
 
@@ -49,6 +51,11 @@ namespace SideKicks.Scripts.Customization.UI
             {
                 Panel.SetActive(false);
             }
+        }
+
+        private void RemoveListeners()
+        {
+            SelectButton.onClick.RemoveAllListeners();
         }
     }
 }

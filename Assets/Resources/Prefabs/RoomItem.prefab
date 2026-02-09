@@ -422,9 +422,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   NameText: {fileID: 4932973504298417744}
-  RoomBg: {fileID: 5539793485874265091}
+  RoomBg: {fileID: 2352999187630112264}
+  RoomIcon: {fileID: 5539793485874265091}
   Button: {fileID: 8505556189034064953}
   AddMoreButton: {fileID: 8678036155323246797}
+  IsSelected: 0
 --- !u!1 &7404334702420487441
 GameObject:
   m_ObjectHideFlags: 0

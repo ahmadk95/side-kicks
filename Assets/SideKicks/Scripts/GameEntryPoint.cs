@@ -1,3 +1,4 @@
+using SideKicks.Scripts.Customization;
 using UnityEngine;
 
 public class GameEntryPoint : MonoBehaviour
@@ -121,6 +122,8 @@ public class GameEntryPoint : MonoBehaviour
 
     public void PlayGame()
     {
+        if (RoomManager.Instance.RoomLibrary.rooms.Count <= 0) return;
+
         if (characterPrefab == null)
         {
             Debug.LogError("[GameBootstrap] characterPrefab is not assigned! Aborting StartGame.");

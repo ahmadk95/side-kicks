@@ -112,10 +112,25 @@ namespace SideKicks.Scripts.Customization.Models
     public class RoomShort
     {
         public string roomName;
+        public bool isSelected;
 
-        public RoomShort(string roomName)
+        public RoomShort(string roomName, bool isSelected)
         {
             this.roomName = roomName;
+            this.isSelected = isSelected;
         }
     }
+
+    public class FurnitureShort
+    {
+        public Sprite sprite;
+        public FurnitureType type;
+
+        public FurnitureShort(Sprite sprite, FurnitureType type)
+        {
+            this.sprite = sprite;
+            this.type = type;
+        }
+    }
+
 }
