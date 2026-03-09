@@ -93,7 +93,7 @@ namespace SideKicks.Scripts.Customization.UI
             _view.RoomCustomizationPanel.SetActive(false);
             _view.MainUIPanel.SetActive(true);
 
-            RoomManager.Instance.ClearRoom();
+            //RoomManager.Instance.ClearRoom();
 
             RoomManager.Instance.CurrentRoom = RoomManager.Instance.RoomLibrary.rooms.Find(r => r.isSelected);
         }

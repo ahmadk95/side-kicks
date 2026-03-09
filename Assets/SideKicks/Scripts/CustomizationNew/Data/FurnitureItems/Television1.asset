@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6fd8847a86187f44c96bdabe0e21e504, type: 3}
+  m_Name: Television1
+  m_EditorClassIdentifier: 
+  ID: Television1
+  Type: 11
+  Prefab: {fileID: 5842123190997777393, guid: 552155a5670e24e41ac3b27c84548783, type: 3}
+  Icon: {fileID: 0}

@@ -2,6 +2,7 @@ using Microsoft.IdentityModel.Tokens;
 using SideKicks.Scripts.Customization.Models;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using Vuplex.WebView;
 
@@ -22,35 +23,9 @@ namespace SideKicks.Scripts.Customization
 
             Instance = this;
             DontDestroyOnLoad(gameObject);
+
+            slotLookup = slots.ToDictionary(s => s.slotID);
         }
-        #endregion
-
-        #region Room Transforms
-
-        public string Name;
-        public Transform Bed;
-        public Transform Carpet;
-        public Transform Ceiling;
-        public Transform Chair;
-        public Transform Cupboard;
-        public Transform Curtains;
-        public Transform Door;
-        public Transform Floor;
-        public Transform Lamp1;
-        public Transform Lamp2;
-        public Transform Poster1;
-        public Transform Poster2;
-        public Transform Probe;
-        public Transform Table;
-        public Transform TableRight;
-        public Transform TableLeft;
-        public Transform Television;
-        public Transform WallFront;
-        public Transform WallBack;
-        public Transform WallLeft;
-        public Transform WallRight;
-        public Transform Window;
-
         #endregion
 
         public readonly List<FurnitureType> FurnitureTypes = new()
@@ -111,7 +86,7 @@ namespace SideKicks.Scripts.Customization
             RoomCustomization.SetActive(IsEditMode);
             BGPanel.SetActive(!IsEditMode);
 
-            ClearRoom();
+            //ClearRoom();
 
             AssignGameObjects(AddDefaultRoom());
         }
@@ -171,7 +146,7 @@ namespace SideKicks.Scripts.Customization
             CurrentRoom = room;
             //CurrentRoom.isSelected = true;
 
-            SpawnRoomFurniture();
+            //SpawnRoomFurniture();
 
             return room;
         }
@@ -269,21 +244,6 @@ namespace SideKicks.Scripts.Customization
             SpawnRoomFurniture();
         }
 
-        private void SpawnRoomFurniture()
-        {
-            GameObject bed = Resources.Load<GameObject>($"{GameConstants.FURNITURE_PREFAB_PATH}{FurnitureType.Bed}/{CurrentRoom.bed}");
-            GameObject chair = Resources.Load<GameObject>($"{GameConstants.FURNITURE_PREFAB_PATH}{FurnitureType.Chair}/{CurrentRoom.chair}");
-            GameObject tableLeft = Resources.Load<GameObject>($"{GameConstants.FURNITURE_PREFAB_PATH}{FurnitureType.TableLeft}/{CurrentRoom.tableLeft}");
-            GameObject tableRight = Resources.Load<GameObject>($"{GameConstants.FURNITURE_PREFAB_PATH}{FurnitureType.TableRight}/{CurrentRoom.tableRight}");
-            GameObject carpet = Resources.Load<GameObject>($"{GameConstants.FURNITURE_PREFAB_PATH}{FurnitureType.Carpet}/{CurrentRoom.carpet}");
-
-            SpawnFurniture(bed, FurnitureType.Bed);
-            SpawnFurniture(chair, FurnitureType.Chair);
-            SpawnFurniture(tableLeft, FurnitureType.TableLeft);
-            SpawnFurniture(tableRight, FurnitureType.TableRight);
-            SpawnFurniture(carpet, FurnitureType.Carpet);
-        }
-
         private void DestryRoomObject(FurnitureType type)
         {
             if (RoomObjects.ContainsKey(type))
@@ -292,7 +252,24 @@ namespace SideKicks.Scripts.Customization
             }
         }
 
-        private void UpdateFurniture()
+        private void SpawnRoomFurniture()
+        {
+            GameObject bed = Resources.Load<GameObject>($"{GameConstants.FURNITURE_PREFAB_PATH}{FurnitureType.Bed}/{CurrentRoom.bed}");
+            GameObject chair = Resources.Load<GameObject>($"{GameConstants.FURNITURE_PREFAB_PATH}{FurnitureType.Chair}/{CurrentRoom.chair}");
+            GameObject tableLeft = Resources.Load<GameObject>($"{GameConstants.FURNITURE_PREFAB_PATH}{FurnitureType.TableLeft}/{CurrentRoom.tableLeft}");
+            GameObject tableRight = Resources.Load<GameObject>($"{GameConstants.FURNITURE_PREFAB_PATH}{FurnitureType.TableRight}/{CurrentRoom.tableRight}");
+            GameObject carpet = Resources.Load<GameObject>($"{GameConstants.FURNITURE_PREFAB_PATH}{FurnitureType.Carpet}/{CurrentRoom.carpet}");
+
+            //SpawnFurniture(bed, FurnitureType.Bed);
+            //SpawnFurniture(chair, FurnitureType.Chair);
+            //SpawnFurniture(tableLeft, FurnitureType.TableLeft);
+            //SpawnFurniture(tableRight, FurnitureType.TableRight);
+            //SpawnFurniture(carpet, FurnitureType.Carpet);
+        }
+
+
+
+        /*private void UpdateFurniture()
         {
 
             GameObject bed = Resources.Load<GameObject>($"{GameConstants.FURNITURE_PREFAB_PATH}{FurnitureType.Bed}/{CurrentRoom.bed}");
@@ -328,9 +305,9 @@ namespace SideKicks.Scripts.Customization
             {
                 NewObjects.Add(type, SpawnFurniture(obj, type));
             }
-        }
+        }*/
 
-        private GameObject SpawnFurniture(GameObject obj, FurnitureType type)
+        /*private GameObject SpawnFurniture(GameObject obj, FurnitureType type)
         {
             GameObject cache = GameObject.Find(obj.name);
             GameObject newObj, newObj2;
@@ -653,14 +630,12 @@ namespace SideKicks.Scripts.Customization
                     return null;
             }
 
-        }
+        }*/
 
         public bool TryGetFurnitureType(string value, out FurnitureType furnitureType)
         {
             return Enum.TryParse(value, ignoreCase: true, out furnitureType);
         }
-
-
 
         public CanvasWebViewPrefab webViewPrefab;
         public GameObject webView;
@@ -682,6 +657,54 @@ namespace SideKicks.Scripts.Customization
             webViewPrefab.WebView.LoadUrl(url);
         }
 
+        //---------------------------------------------------------------------------
+
+        public FurnitureDatabase database;
+        public List<FurnitureSlot> slots;
+
+        Dictionary<FurnitureSlotID, FurnitureSlot> slotLookup;
+
+        public void ApplyFurniture(FurnitureSlotID slotID, string itemID)
+        {
+            var item = database.GetItem(itemID);
+            if (item == null) return;
+
+            var slot = slotLookup[slotID];
+
+            if (!IsCompatible(slotID, item.Type)) return;
+
+            slot.SetFurniture(item);
+        }
+
+        bool IsCompatible(FurnitureSlotID slotID, FurnitureType type)
+        {
+            return slotID switch
+            {
+                FurnitureSlotID.Lamp1 or FurnitureSlotID.Lamp2
+                    => type == FurnitureType.Lamp,
+
+                FurnitureSlotID.Poster1 or FurnitureSlotID.Poster2
+                    => type == FurnitureType.Poster,
+
+                _ => (FurnitureType)slotID == type
+            };
+        }
+
+        public Dictionary<FurnitureType, string> GetRoomState()
+        {
+            Dictionary<FurnitureType, string> state = new();
+
+            foreach (var slot in slots)
+                state[slot.slotType] = slot.GetCurrentID();
+
+            return state;
+        }
+
+        public void LoadRoomState(Dictionary<FurnitureSlotID, string> state)
+        {
+            foreach (var pair in state)
+                ApplyFurniture(pair.Key, pair.Value);
+        }
     }
 
     public enum FurnitureType
@@ -703,6 +726,35 @@ namespace SideKicks.Scripts.Customization
         WallBack,
         WallLeft,
         WallRight,
-        Window
+        Window,
+        Probe,
+        Poster
     }
+
+    public enum FurnitureSlotID
+    {
+        Bed,
+        Carpet,
+        Ceiling,
+        Chair,
+        Cupboard,
+        Curtains,
+        Door,
+        Floor,
+        Lamp1,
+        Lamp2,
+        TableRight,
+        TableLeft,
+        Television,
+        Table,
+        WallFront,
+        WallBack,
+        WallLeft,
+        WallRight,
+        Window,
+        Probe,
+        Poster1,
+        Poster2
+    }
+
 }

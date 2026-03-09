@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6fd8847a86187f44c96bdabe0e21e504, type: 3}
+  m_Name: Door1
+  m_EditorClassIdentifier: 
+  ID: Door1
+  Type: 6
+  Prefab: {fileID: 8422234578903061579, guid: a1285ae11d0a27143bc3428d3ab395ee, type: 3}
+  Icon: {fileID: 0}

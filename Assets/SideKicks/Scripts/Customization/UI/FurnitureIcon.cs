@@ -4,7 +4,7 @@ using UnityEngine.UI;
 
 namespace SideKicks.Scripts.Customization.UI
 {
-    public class FurnitureItem : Icon
+    public class FurnitureIcon : Icon
     {
         public Image ItemImage;
         public Button Button;
@@ -47,13 +47,13 @@ namespace SideKicks.Scripts.Customization.UI
         private void UpdateFurniture()
         {
             GameObject obj = Resources.Load<GameObject>($"{GameConstants.FURNITURE_PREFAB_PATH}{_data.type}/{_data.sprite.name}");
-            RoomManager.Instance.AddOldObject(_data.type);
-            RoomManager.Instance.AddNewObject(obj, _data.type);
+            //RoomManager.Instance.AddOldObject(_data.type);
+            //RoomManager.Instance.AddNewObject(obj, _data.type);
         }
 
         private void ResetSelection()
         {
-            foreach (var item in _customizationView.FurnitureItem.gameObject.GetComponentsInChildren<FurnitureItem>())
+            foreach (var item in _customizationView.FurnitureItem.gameObject.GetComponentsInChildren<FurnitureIcon>())
             {
                 item.IsSelected = false;
                 item.ItemImage.color = Color.white;

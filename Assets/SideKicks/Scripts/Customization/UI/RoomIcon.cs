@@ -6,10 +6,10 @@ using UnityEngine.UI;
 
 namespace SideKicks.Scripts.Customization.UI
 {
-    public class RoomItem : Icon
+    public class RoomIcon : Icon
     {
         public TextMeshProUGUI NameText;
-        public Image RoomBg, RoomIcon;
+        public Image RoomBg, Icon;
         public Button Button;
         public Button AddMoreButton;
         public bool IsSelected = false;
@@ -49,7 +49,7 @@ namespace SideKicks.Scripts.Customization.UI
                     new Rect(0, 0, tex.width, tex.height),
                     new Vector2(0.5f, 0.5f)
                 );
-                RoomIcon.sprite = sprite;
+                Icon.sprite = sprite;
             }
 
             
@@ -74,7 +74,7 @@ namespace SideKicks.Scripts.Customization.UI
 
         private void ResetSelection()
         {
-            foreach (var room in _roomSelection.AvailableRooms.gameObject.GetComponentsInChildren<RoomItem>())
+            foreach (var room in _roomSelection.AvailableRooms.gameObject.GetComponentsInChildren<RoomIcon>())
             {
                 room.IsSelected = false;
                 room.RoomBg.color = Color.white;

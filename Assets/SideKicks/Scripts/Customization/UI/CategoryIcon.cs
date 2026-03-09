@@ -8,7 +8,7 @@ using UnityEngine.UI;
 
 namespace SideKicks.Scripts.Customization.UI
 {
-    public class CategoryItem : Icon
+    public class CategoryIcon : Icon
     {
         public TextMeshProUGUI NameText;
         public Button Button;
